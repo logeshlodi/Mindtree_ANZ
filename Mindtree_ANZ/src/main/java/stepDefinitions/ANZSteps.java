@@ -24,6 +24,8 @@ public class ANZSteps {
 
 	@When("Click {string} in Application type under Your Details")
 	public void click_in_Application_type_under_Your_Details(String string) {
+		WebElement cookieBanner = driver.findElement(By.xpath("//button[contains(@class,'cookiebanner__button--close icon icon_cross')]"));
+		cookieBanner.click();
 	    WebElement applicationType = driver.findElement(By.xpath("//label[contains(.,\""+string+"\")]"));
 	    applicationType.click();
 	}
