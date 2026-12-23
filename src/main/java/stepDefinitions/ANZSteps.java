@@ -1,5 +1,7 @@
 package stepDefinitions;
 
+import java.util.List;
+
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
@@ -24,8 +26,12 @@ public class ANZSteps {
 
 	@When("Click {string} in Application type under Your Details")
 	public void click_in_Application_type_under_Your_Details(String string) {
-		WebElement cookieBanner = driver.findElement(By.xpath("//button[contains(@class,'cookiebanner__button--close icon icon_cross')]"));
-		cookieBanner.click();
+		// The cookie banner is not always shown (the Dec 2026 laptop run failed here with
+		// NoSuchElementException), so close it only when it is on the page.
+		List<WebElement> cookieBanner = driver.findElements(By.xpath("//button[contains(@class,'cookiebanner__button--close icon icon_cross')]"));
+		if (!cookieBanner.isEmpty()) {
+			cookieBanner.get(0).click();
+		}
 	    WebElement applicationType = driver.findElement(By.xpath("//label[contains(.,\""+string+"\")]"));
 	    applicationType.click();
 	}
