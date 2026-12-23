@@ -1,0 +1,20 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      selenium:
+        patterns: ["org.seleniumhq.selenium:*"]
+      cucumber:
+        patterns: ["io.cucumber:*"]
+      test-libraries:
+        patterns: ["junit:*", "tools.jackson*"]
+      maven-plugins:
+        patterns: ["org.apache.maven.plugins:*"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

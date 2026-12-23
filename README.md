@@ -4,7 +4,7 @@ Quick Setup Guides
 	•   Cucumber 8.1.0 (io.cucumber packages)
 	•   Selenium WebDriver 4.55.0 (Selenium Manager finds the Firefox driver)
 	•   Junit 4.13.2
-	•   Firefox
+	•   Firefox (default) or Chrome / Edge with -Dbrowser
 	•   Eclipse
 
 Overview:
@@ -29,6 +29,17 @@ Steps to Run:
 1.	Import the project to Eclipse.
 2.	Build the Maven using POM.xml
 3.	Execute the runner/RunnerClass.java using run as Junit option. If everything is ok, browser will be opened and ANZ borrowing calculator will be displayed, so you can play with the calculator.
+
+Run from the command line (Maven wrapper, no Maven install needed):
+
+	./mvnw test                                   # local practice copy of the calculator, Firefox (as on the laptop)
+	./mvnw test -Dbrowser=chrome -Dheadless=true  # what CI runs (also -Dbrowser=edge)
+	./mvnw test -Danz.live=true                   # the live ANZ page
+	./mvnw test -Danz.url=<any other URL>         # another copy of the page
+
+By default the feature runs against localSite/much-borrow.html, a small local copy of the calculator with the same labels, ids and field order the steps use (it is not ANZ's page and uses a demo formula). The live page can change or block automated browsers, so CI does not depend on it. `mvn test` runs runner/RunnerClass, and any failed or undefined step fails the build. The Then steps now check the result: an estimate above $0, "0" after Start over, and a message when the details are not enough.
+
+CI (.github/workflows/ci.yml): the feature on headless Chrome (Ubuntu and Windows) and headless Firefox (Ubuntu) against the local page on every push and pull request; the live ANZ page in a separate non-blocking job, weekly and on "Run workflow".
 
 Reports: each run writes report/WebReport.html, report/WebReport.json and report/WebReport.xml (git ignores them).
 

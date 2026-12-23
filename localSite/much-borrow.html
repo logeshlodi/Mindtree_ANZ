@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Borrowing calculator (local practice copy)</title>
+<!--
+  Local practice copy of the borrowing calculator, used by CI so the Cucumber feature runs
+  without the live site. It reproduces only the labels, ids and field order that
+  stepDefinitions/ANZSteps.java looks for. It is NOT the bank's page and NOT its formula:
+  the estimate below is a simple demo formula.
+  Run against the live page instead with -Danz.url=https://www.anz.com.au/personal/home-loans/calculators-tools/much-borrow/
+-->
+<style>
+  body { font-family: sans-serif; max-width: 720px; margin: 2em auto; }
+  fieldset { margin-bottom: 1em; }
+  label { display: block; margin: .3em 0; }
+  .cookiebanner { background: #eee; padding: .5em; }
+  #result { margin-top: 1em; font-size: 1.4em; }
+</style>
+</head>
+<body>
+
+<div class="cookiebanner" id="cookieBanner">
+  This practice page uses no cookies.
+  <button type="button" class="cookiebanner__button--close icon icon_cross" aria-label="Close"
+          onclick="document.getElementById('cookieBanner').remove()">x</button>
+</div>
+
+<h1>How much could I borrow? (local practice copy)</h1>
+
+<form id="calculator" onsubmit="return false">
+  <fieldset>
+    <legend>Your details</legend>
+    <p>Application type</p>
+    <label><input type="radio" name="applicationType" value="single" checked> Single</label>
+    <label><input type="radio" name="applicationType" value="joint"> Joint</label>
+    <p>
+      <select title="Number of dependants" id="dependants">
+        <option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option>
+      </select>
+    </p>
+    <p>Property you would like to buy</p>
+    <label><input type="radio" name="propertyType" value="home" checked> Home to live in</label>
+    <label><input type="radio" name="propertyType" value="investment"> Residential investment</label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Your earnings</legend>
+    <label for="income">Your annual income (before tax)</label>
+    <input type="text" id="income" class="money">
+    <label for="otherIncome">Your annual other income (optional)</label>
+    <input type="text" id="otherIncome" class="money">
+  </fieldset>
+
+  <fieldset>
+    <legend>Your expenses</legend>
+    <label for="livingExpenses">Monthly living expenses</label>
+    <input type="text" id="livingExpenses" class="money">
+    <label for="homeLoanRepayments">Current home loan monthly repayments</label>
+    <input type="text" id="homeLoanRepayments" class="money">
+    <label for="otherLoanRepayments">Other loan monthly repayments</label>
+    <input type="text" id="otherLoanRepayments" class="money">
+    <label for="otherCommitments">Other monthly commitments</label>
+    <input type="text" id="otherCommitments" class="money">
+    <label for="creditCardLimits">Total credit card limits</label>
+    <input type="text" id="creditCardLimits" class="money">
+  </fieldset>
+
+  <button type="button" id="btnBorrowCalculater">Work out how much I could borrow</button>
+</form>
+
+<div id="result">
+  We estimate you could borrow: <span id="borrowResultTextAmount">$0</span>
+  <button type="button" id="startOver">Start over</button>
+</div>
+<div id="message" aria-live="assertive"></div>
+
+<script>
+  // Like the live page, the money fields keep only the digits that are typed.
+  document.querySelectorAll('input.money').forEach(function (input) {
+    input.addEventListener('input', function () {
+      var digits = input.value.replace(/[^0-9]/g, '');
+      input.value = digits === '' ? '' : Number(digits).toLocaleString('en-AU');
+    });
+  });
+
+  function amount(id) {
+    var digits = document.getElementById(id).value.replace(/[^0-9]/g, '');
+    return digits === '' ? 0 : Number(digits);
+  }
+
+  function showLater(fn) {
+    // The live page works the estimate out after a short delay, so the steps must wait for it.
+    setTimeout(fn, 300);
+  }
+
+  document.getElementById('btnBorrowCalculater').addEventListener('click', function () {
+    var result = document.getElementById('borrowResultTextAmount');
+    var message = document.getElementById('message');
+    result.textContent = '';
+    message.textContent = '';
+    showLater(function () {
+      var yearlyIncome = amount('income') + amount('otherIncome');
+      var monthlySurplus = yearlyIncome / 12 * 0.7
+          - amount('livingExpenses') - amount('homeLoanRepayments')
+          - amount('otherLoanRepayments') - amount('otherCommitments')
+          - amount('creditCardLimits') * 0.03;
+      if (amount('income') === 0 || monthlySurplus <= 0) {
+        result.textContent = '$0';
+        message.textContent = "Based on the details you've entered, we're unable to give you an estimate "
+            + 'of how much you can borrow. Please check your income and expenses.';
+        return;
+      }
+      var estimate = Math.floor(monthlySurplus * 12 * 5 / 1000) * 1000;
+      result.textContent = '$' + estimate.toLocaleString('en-AU');
+    });
+  });
+
+  document.getElementById('startOver').addEventListener('click', function () {
+    document.getElementById('calculator').reset();
+    document.getElementById('borrowResultTextAmount').textContent = '$0';
+    document.getElementById('message').textContent = '';
+  });
+</script>
+</body>
+</html>

@@ -20,6 +20,7 @@
         <selenium.version>4.55.0</selenium.version>
         <cucumber.version>8.1.0</cucumber.version>
         <junit.version>4.13.2</junit.version>
+        <jackson.version>3.3.1</jackson.version>
 
         <compiler.plugin.version>3.16.0</compiler.plugin.version>
         <surefire.plugin.version>3.7.0</surefire.plugin.version>
@@ -55,6 +56,15 @@
             <artifactId>cucumber-junit</artifactId>
         </dependency>
 
+        <!-- Cucumber's html: and json: report plugins (used by RunnerClass) need a JSON library;
+             without it the runner stops with "Cucumber needs a JSON library to write reports". -->
+        <dependency>
+            <groupId>tools.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>${jackson.version}</version>
+            <scope>runtime</scope>
+        </dependency>
+
         <!-- JUnit 4 runs runner/RunnerClass -->
         <dependency>
             <groupId>junit</groupId>
@@ -70,8 +80,17 @@
                 <version>${compiler.plugin.version}</version>
             </plugin>
             <plugin>
+                <!-- `mvn test` runs runner/RunnerClass (the same JUnit runner you start in Eclipse).
+                     The runner lives in src/main/java, so Surefire looks for it in target/classes.
+                     Any failed or undefined step fails the build. -->
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${surefire.plugin.version}</version>
+                <configuration>
+                    <testClassesDirectory>${project.build.outputDirectory}</testClassesDirectory>
+                    <includes>
+                        <include>runner/RunnerClass.java</include>
+                    </includes>
+                </configuration>
             </plugin>
         </plugins>
     </build>
