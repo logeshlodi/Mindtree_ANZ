@@ -1,10 +1,8 @@
 # Maven build output
 /target/
 
-# Cucumber run output (runner/RunnerClass writes these)
-report/WebReport.html
-report/WebReport.json
-report/WebReport.xml
+# Cucumber reports go to target/cucumber-reports. /report/ is where versions before Dec 2026 wrote them.
+/report/
 
 # IDE files: import the project as a Maven project and the IDE makes these for you
 .classpath

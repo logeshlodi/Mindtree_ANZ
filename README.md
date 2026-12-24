@@ -26,24 +26,42 @@ Overview:
 	
 Steps to Run:
 
-1.	Import the project to Eclipse with File > Import > Maven > Existing Maven Projects (or open the folder in IntelliJ IDEA or VS Code). The IDE makes its own project files from pom.xml; the old Eclipse files set to Java 1.8 were removed in Dec 2026.
-2.	Build the Maven using POM.xml
-3.	Execute the runner/RunnerClass.java using run as Junit option. If everything is ok, browser will be opened and ANZ borrowing calculator will be displayed, so you can play with the calculator.
+1.	Import the project in Eclipse with File > Import > Maven > Existing Maven Projects (or open the folder in IntelliJ IDEA or VS Code).
+2.	Run src/test/java/io/github/logeshlodi/anz/RunCucumberTest.java as a JUnit test, or right-click the feature file and run it with the Cucumber plugin.
 
-Run from the command line (Maven wrapper, no Maven install needed):
+Run from the command line (Maven wrapper, no Maven install needed, Java 25):
 
-	./mvnw test                                   # local practice copy of the calculator, Firefox (as on the laptop)
-	./mvnw test -Dbrowser=chrome -Dheadless=true  # what CI runs (also -Dbrowser=edge)
-	./mvnw test -Danz.live=true                   # the live ANZ page
-	./mvnw test -Danz.url=<any other URL>         # another copy of the page
+	./mvnw test                                        # practice copy of the calculator, Firefox
+	./mvnw test -Dbrowser=chrome -Dheadless=true       # what CI runs (also -Dbrowser=edge)
+	./mvnw test -Pparallel -Dbrowser=chrome            # two scenarios at a time, one browser each
+	./mvnw test -Dcucumber.filter.tags=@smoke          # only the scenarios tagged @smoke
+	./mvnw test -Dcucumber.execution.dry-run=true      # check every step has a definition, no browser
+	./mvnw test -Danz.live=true                        # the live ANZ page
+	./mvnw test -Danz.url=<any other URL>              # another copy of the page
+	./mvnw test -Dselenium.remote.url=http://localhost:4444 -Danz.live=true   # a Selenium Grid
 
-By default the feature runs against localSite/much-borrow.html, a small local copy of the calculator with the same labels, ids and field order the steps use (it is not ANZ's page and uses a demo formula). The live page can change or block automated browsers, so CI does not depend on it. `mvn test` runs runner/RunnerClass, and any failed or undefined step fails the build. The Then steps now check the result: an estimate above $0, "0" after Start over, and a message when the details are not enough.
+Every setting can also come from an environment variable (BROWSER, HEADLESS, ANZ_LIVE, ANZ_URL, SELENIUM_REMOTE_URL, WAIT_SECONDS).
 
-CI (.github/workflows/ci.yml): the feature on headless Chrome (Ubuntu and Windows) and headless Firefox (Ubuntu) against the local page on every push and pull request; the live ANZ page in a separate non-blocking job, weekly and on "Run workflow".
+Project layout (Dec 2026, phase 2):
 
-Reports: each run writes report/WebReport.html, report/WebReport.json and report/WebReport.xml (git ignores them). The old 2022 report folder (Cucumber 3 output with jQuery 1.8.2) was removed in Dec 2026, because run output does not belong in git.
+	src/test/resources/features/borrowing-calculator.feature   the scenarios, in business language
+	src/test/resources/practice-site/much-borrow.html          practice copy of the calculator (demo formula, not ANZ's page)
+	src/test/resources/cucumber.properties                     glue, report plugins
+	src/test/java/io/github/logeshlodi/anz/
+	    RunCucumberTest.java     JUnit Platform suite that runs the features
+	    steps/                   step definitions (thin, no locators)
+	    pages/                   page object and the ApplicantDetails value object
+	    driver/                  DriverFactory, BrowserType, BrowserSession (one browser per scenario)
+	    hooks/                   screenshot on failure, then close the browser
+	    config/                  TestConfig: system property, then environment variable, then default
+	    unit/                    plain JUnit tests that need no browser
 
-Changes (Dec 2026): brought in the laptop update from the laptop-files branch, which moved the project from Cucumber 3 (cucumber.api packages) to Cucumber 7+ (io.cucumber packages) and Java 25. The cookie banner step now closes the banner only when it is shown.
+By default the feature runs against the practice copy, which has the same labels, ids and field order as the live page. The live page can change or block automated browsers, so CI does not depend on it. Any failed or undefined step fails the build.
 
+CI (.github/workflows/ci.yml): unit tests and the feature on headless Chrome (Ubuntu and Windows) and headless Firefox (Ubuntu) on every push and pull request, plus a parallel run on Ubuntu Chrome; the live ANZ page in a separate non-blocking job, weekly and on "Run workflow".
 
-  
+Reports: target/cucumber-reports/cucumber.html (open in a browser), cucumber.json, cucumber.xml (JUnit format) and rerun.txt (failed scenarios). A failed scenario has a screenshot attached.
+
+Changes (Dec 2026):
+- Phase 1: removed the committed driver .exe files, the 2022 report folder and the Eclipse files set to Java 1.8.
+- Phase 2: tests moved to src/test/java on the JUnit Platform (the JUnit 4 Cucumber runner is deprecated); page object, driver factory, config and dependency injection; the one long scenario split into three independent scenarios (with a data table and a scenario outline); the dependants step now selects the value it is given (it always picked the first option); the browser closes after every scenario, also a failed one.

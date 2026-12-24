@@ -11,7 +11,7 @@ updates:
       cucumber:
         patterns: ["io.cucumber:*"]
       test-libraries:
-        patterns: ["junit:*", "tools.jackson*"]
+        patterns: ["org.junit*", "tools.jackson*"]
       maven-plugins:
         patterns: ["org.apache.maven.plugins:*"]
   - package-ecosystem: github-actions

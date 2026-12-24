@@ -16,21 +16,31 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <!-- Java 25, as set in the laptop pom (Dec 2026). -->
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>25</maven.compiler.release>
+        <minimum.java.version>25</minimum.java.version>
+        <minimum.maven.version>3.9.0</minimum.maven.version>
 
-        <!-- Versions -->
+        <!-- Library versions (Dependabot keeps them current, see .github/dependabot.yml) -->
         <selenium.version>4.55.0</selenium.version>
         <cucumber.version>8.1.0</cucumber.version>
-        <junit.version>4.13.2</junit.version>
+        <junit.version>6.1.3</junit.version>
         <jackson.version>3.3.1</jackson.version>
 
-        <compiler.plugin.version>3.16.0</compiler.plugin.version>
-        <surefire.plugin.version>3.7.0</surefire.plugin.version>
+        <!-- Plugin versions -->
+        <maven.compiler.plugin.version>3.16.0</maven.compiler.plugin.version>
+        <maven.surefire.plugin.version>3.7.0</maven.surefire.plugin.version>
+        <maven.enforcer.plugin.version>3.7.0</maven.enforcer.plugin.version>
+
+        <!-- Run settings that -Pparallel changes (a plain -D on the command line works too) -->
+        <cucumber.execution.parallel.enabled>false</cucumber.execution.parallel.enabled>
+        <cucumber.execution.parallel.config.strategy>fixed</cucumber.execution.parallel.config.strategy>
+        <cucumber.execution.parallel.config.fixed.parallelism>2</cucumber.execution.parallel.config.fixed.parallelism>
     </properties>
 
     <dependencyManagement>
         <dependencies>
+            <!-- BOMs keep every Cucumber and JUnit module on one matching version. -->
             <dependency>
                 <groupId>io.cucumber</groupId>
                 <artifactId>cucumber-bom</artifactId>
@@ -38,64 +48,138 @@
                 <type>pom</type>
                 <scope>import</scope>
             </dependency>
+            <dependency>
+                <groupId>org.junit</groupId>
+                <artifactId>junit-bom</artifactId>
+                <version>${junit.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
         </dependencies>
     </dependencyManagement>
 
     <dependencies>
-        <!-- Selenium (Selenium Manager finds the browser driver, no WebDriverManager needed) -->
+        <!-- Everything is test scope: this project is tests only, it ships no application code. -->
+
+        <!-- Selenium (Selenium Manager downloads the browser driver, no WebDriverManager needed) -->
         <dependency>
             <groupId>org.seleniumhq.selenium</groupId>
             <artifactId>selenium-java</artifactId>
             <version>${selenium.version}</version>
+            <scope>test</scope>
         </dependency>
 
-        <!-- Cucumber (io.cucumber.* packages; the old cucumber.api.* packages were removed in Cucumber 5) -->
+        <!-- Cucumber on the JUnit Platform. cucumber-junit (the JUnit 4 runner) is deprecated. -->
         <dependency>
             <groupId>io.cucumber</groupId>
             <artifactId>cucumber-java</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>io.cucumber</groupId>
-            <artifactId>cucumber-junit</artifactId>
+            <artifactId>cucumber-junit-platform-engine</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <!-- Dependency injection: one BrowserSession per scenario, shared by step and hook classes. -->
+        <dependency>
+            <groupId>io.cucumber</groupId>
+            <artifactId>cucumber-picocontainer</artifactId>
+            <scope>test</scope>
         </dependency>
 
-        <!-- Cucumber's html: and json: report plugins (used by RunnerClass) need a JSON library;
-             without it the runner stops with "Cucumber needs a JSON library to write reports". -->
+        <!-- @Suite for RunCucumberTest; JUnit Jupiter for assertions and the plain unit tests. -->
+        <dependency>
+            <groupId>org.junit.platform</groupId>
+            <artifactId>junit-platform-suite</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- Cucumber's html: and json: report plugins need a JSON library at run time. -->
         <dependency>
             <groupId>tools.jackson.core</groupId>
             <artifactId>jackson-databind</artifactId>
             <version>${jackson.version}</version>
-            <scope>runtime</scope>
-        </dependency>
-
-        <!-- JUnit 4 runs runner/RunnerClass -->
-        <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <version>${junit.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
     <build>
         <plugins>
+            <!-- Fail fast with a clear message on an old JDK or Maven instead of a confusing compile error. -->
             <plugin>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>${compiler.plugin.version}</version>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-enforcer-plugin</artifactId>
+                <version>${maven.enforcer.plugin.version}</version>
+                <executions>
+                    <execution>
+                        <id>enforce-build-environment</id>
+                        <goals>
+                            <goal>enforce</goal>
+                        </goals>
+                        <configuration>
+                            <rules>
+                                <requireJavaVersion>
+                                    <version>[${minimum.java.version},)</version>
+                                    <message>This project needs Java ${minimum.java.version} or newer (see .java-version).</message>
+                                </requireJavaVersion>
+                                <requireMavenVersion>
+                                    <version>[${minimum.maven.version},)</version>
+                                    <message>Use the Maven Wrapper (./mvnw or mvnw.cmd), or Maven ${minimum.maven.version} or newer.</message>
+                                </requireMavenVersion>
+                            </rules>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
             <plugin>
-                <!-- `mvn test` runs runner/RunnerClass (the same JUnit runner you start in Eclipse).
-                     The runner lives in src/main/java, so Surefire looks for it in target/classes.
-                     Any failed or undefined step fails the build. -->
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>${surefire.plugin.version}</version>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>${maven.compiler.plugin.version}</version>
                 <configuration>
-                    <testClassesDirectory>${project.build.outputDirectory}</testClassesDirectory>
+                    <compilerArgs>
+                        <!-- Show deprecated API use so it gets fixed, not hidden. -->
+                        <arg>-Xlint:deprecation</arg>
+                    </compilerArgs>
+                </configuration>
+            </plugin>
+            <plugin>
+                <!-- `./mvnw test` runs RunCucumberTest (every feature, in a browser) and the plain
+                     unit tests that need no browser. Any failed or undefined step fails the build. -->
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${maven.surefire.plugin.version}</version>
+                <configuration>
                     <includes>
-                        <include>runner/RunnerClass.java</include>
+                        <include>**/*Test.java</include>
                     </includes>
+                    <systemPropertyVariables>
+                        <cucumber.execution.parallel.enabled>${cucumber.execution.parallel.enabled}</cucumber.execution.parallel.enabled>
+                        <cucumber.execution.parallel.config.strategy>${cucumber.execution.parallel.config.strategy}</cucumber.execution.parallel.config.strategy>
+                        <cucumber.execution.parallel.config.fixed.parallelism>${cucumber.execution.parallel.config.fixed.parallelism}</cucumber.execution.parallel.config.fixed.parallelism>
+                    </systemPropertyVariables>
+                    <environmentVariables>
+                        <!-- Use the driver Selenium Manager picks for the installed browser, not an
+                             old chromedriver.exe left on the PATH (the repo used to ship one). -->
+                        <SE_SKIP_DRIVER_IN_PATH>true</SE_SKIP_DRIVER_IN_PATH>
+                    </environmentVariables>
                 </configuration>
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <!-- ./mvnw test -Pparallel : two scenarios at a time, each in its own browser. -->
+        <profile>
+            <id>parallel</id>
+            <properties>
+                <cucumber.execution.parallel.enabled>true</cucumber.execution.parallel.enabled>
+            </properties>
+        </profile>
+    </profiles>
 
 </project>
