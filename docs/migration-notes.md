@@ -1,0 +1,44 @@
+# Migration notes: 2022 to December 2026
+
+## The 2022 version
+
+- Cucumber 3 (`cucumber.api.*` packages), JUnit 4 runner, Java 8 in the Eclipse settings.
+- Drivers committed as Windows `.exe` files; the runner and steps in `src/main/java`.
+- One scenario that filled the form, clicked Start over and then entered invalid data, all in a row:
+
+```gherkin
+Given User is entering data in https://www.anz.com.au/personal/home-loans/calculators-tools/much-borrow/
+When Click "Single" in Application type under Your Details
+...
+Then Validate the borrowing estimate outcomes
+When Click Start over button
+Then Validate the borrowing estimate outcomes as "0"
+When Enter 1 under living expenses field
+And Click Work out how much I could borrow if living expenses is 1
+Then Validate the borrowing estimate outcome message
+```
+
+- The `Then` steps printed values and asserted nothing. `Thread.sleep(3000)` waited for the result. The dependants dropdown always took the first option. The browser was closed in the last step only.
+
+## December 23-24, 2026 (laptop update, PRs 1 and 2)
+
+- Project files moved to the repository root.
+- Cucumber 7+ (`io.cucumber.*`), Java 25, Selenium 4.55, Selenium Manager.
+- The cookie banner is closed only when shown; the `Then` steps assert; explicit waits.
+- The local practice copy, the Maven Wrapper, a CI matrix and Dependabot.
+
+## December 24, 2026 (this modernization)
+
+| Phase | PR | What changed |
+| --- | --- | --- |
+| 1 | #5 | Removed drivers, the 2022 report folder and the Java 1.8 Eclipse files. `.gitattributes`, `.java-version`, Maven naming ids. |
+| 2 | #6 | `src/test/java`, JUnit Platform suite, page object, driver factory, DI, config, three independent scenarios, unit tests, Enforcer, parallel profile. |
+| 3 | #7 | README, docs, interview prep, MIT licence, contributing, security, templates, validation report. |
+
+## Breaking changes for anyone using the old layout
+
+- Run `RunCucumberTest` (in `src/test/java/io/github/logeshlodi/anz`) instead of `runner/RunnerClass`.
+- Reports are in `target/cucumber-reports/cucumber.*` instead of `report/WebReport.*`.
+- The feature is `src/test/resources/features/borrowing-calculator.feature`; the step wording changed to business language, so old step text no longer matches.
+- Maven coordinates are `io.github.logeshlodi:mindtree-anz`.
+- The settings `-Dbrowser`, `-Dheadless`, `-Danz.live` and `-Danz.url` work as before.

@@ -1,0 +1,15 @@
+# Changelog
+
+## 2.0.0 (December 24, 2026, unreleased)
+
+- Phase 3 (#7): README rewrite, learning roadmap, interview prep, enterprise notes, setup and troubleshooting, migration notes, validation report; MIT licence, contributing guide, security policy, issue and pull request templates, CODEOWNERS.
+- Phase 2 (#6): tests in `src/test/java` on the JUnit Platform; page object, driver factory, dependency injection, configuration, screenshots on failure; three independent scenarios with a data table and an outline; unit tests; Maven Enforcer; parallel profile and CI run.
+- Phase 1 (#5): removed committed drivers, the 2022 report folder and Java 1.8 Eclipse files; `.gitattributes`, `.java-version`, Maven naming ids.
+
+## December 23-24, 2026 (#1, #2)
+
+- Project moved to the repository root; Cucumber 7+ packages, Java 25, Selenium 4.55; practice copy of the calculator, Maven Wrapper, CI matrix and Dependabot.
+
+## 1.0.0 (2022)
+
+- Interview take-home: Cucumber 3 and Selenium tests for the ANZ borrowing calculator.
