@@ -5,11 +5,14 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>Mindtree</groupId>
-    <artifactId>Mindtree.ANZ</artifactId>
-    <version>1.0.0</version>
+    <!-- Reverse-domain group id (the GitHub Pages domain of the owner), lower-case artifact id:
+         the Maven naming convention. The old ids were "Mindtree" and "Mindtree.ANZ". -->
+    <groupId>io.github.logeshlodi</groupId>
+    <artifactId>mindtree-anz</artifactId>
+    <version>2.0.0-SNAPSHOT</version>
 
-    <name>Mindtree.ANZ</name>
+    <name>Mindtree_ANZ: borrowing calculator BDD tests</name>
+    <description>Cucumber and Selenium tests for a home loan borrowing calculator (an interview take-home, kept as a learning project).</description>
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
