@@ -1,8 +1,9 @@
 package runner;
 
 import org.junit.runner.RunWith;
-import cucumber.api.CucumberOptions;
-import cucumber.api.junit.Cucumber;
+
+import io.cucumber.junit.Cucumber;
+import io.cucumber.junit.CucumberOptions;
 
 @RunWith(Cucumber.class)
 
@@ -10,8 +11,11 @@ import cucumber.api.junit.Cucumber;
 glue="stepDefinitions",
 dryRun=false,
 monochrome=true,
-plugin={"html:report/WebReport", "json:report/jsonreport.json","junit:report/xmlreport.xml"},
-tags ={"@test"})
+plugin={"pretty",
+		"html:report/WebReport.html",
+		"json:report/WebReport.json",
+		"junit:report/WebReport.xml"},
+tags ="@test")
 
 public class RunnerClass {
  
