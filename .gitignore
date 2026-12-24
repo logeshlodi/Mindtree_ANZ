@@ -1,12 +1,21 @@
+# Maven build output
 /target/
 
-# Cucumber 7+ run output (RunnerClass writes these)
+# Cucumber run output (runner/RunnerClass writes these)
 report/WebReport.html
 report/WebReport.json
 report/WebReport.xml
 
-# IDE files (.classpath, .project and .settings/*.prefs already tracked stay tracked)
-.settings/org.eclipse.jdt.apt.core.prefs
+# IDE files: import the project as a Maven project and the IDE makes these for you
+.classpath
+.project
+.settings/
+.factorypath
 .idea/
 *.iml
-.vscode/
+.vscode/*
+!.vscode/extensions.json
+
+# Operating system files
+.DS_Store
+Thumbs.db

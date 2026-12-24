@@ -2,7 +2,7 @@ Quick Setup Guides
 
 	•   Java 25
 	•   Cucumber 8.1.0 (io.cucumber packages)
-	•   Selenium WebDriver 4.55.0 (Selenium Manager finds the Firefox driver)
+	•   Selenium WebDriver 4.55.0 (Selenium Manager downloads the matching browser driver, so the repo no longer ships driver .exe files)
 	•   Junit 4.13.2
 	•   Firefox (default) or Chrome / Edge with -Dbrowser
 	•   Eclipse
@@ -26,7 +26,7 @@ Overview:
 	
 Steps to Run:
 
-1.	Import the project to Eclipse.
+1.	Import the project to Eclipse with File > Import > Maven > Existing Maven Projects (or open the folder in IntelliJ IDEA or VS Code). The IDE makes its own project files from pom.xml; the old Eclipse files set to Java 1.8 were removed in Dec 2026.
 2.	Build the Maven using POM.xml
 3.	Execute the runner/RunnerClass.java using run as Junit option. If everything is ok, browser will be opened and ANZ borrowing calculator will be displayed, so you can play with the calculator.
 
@@ -41,7 +41,7 @@ By default the feature runs against localSite/much-borrow.html, a small local co
 
 CI (.github/workflows/ci.yml): the feature on headless Chrome (Ubuntu and Windows) and headless Firefox (Ubuntu) against the local page on every push and pull request; the live ANZ page in a separate non-blocking job, weekly and on "Run workflow".
 
-Reports: each run writes report/WebReport.html, report/WebReport.json and report/WebReport.xml (git ignores them).
+Reports: each run writes report/WebReport.html, report/WebReport.json and report/WebReport.xml (git ignores them). The old 2022 report folder (Cucumber 3 output with jQuery 1.8.2) was removed in Dec 2026, because run output does not belong in git.
 
 Changes (Dec 2026): brought in the laptop update from the laptop-files branch, which moved the project from Cucumber 3 (cucumber.api packages) to Cucumber 7+ (io.cucumber packages) and Java 25. The cookie banner step now closes the banner only when it is shown.
 
