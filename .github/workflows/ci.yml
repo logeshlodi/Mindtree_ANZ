@@ -18,9 +18,9 @@ concurrency:
 
 jobs:
   verify:
-    # Runs featureFiles/ANZ_Calculator.feature through runner/RunnerClass against the local copy
-    # of the borrowing calculator (localSite/much-borrow.html). Any failed or undefined step
-    # fails the job.
+    # Runs the unit tests and src/test/resources/features through RunCucumberTest against the
+    # practice copy of the borrowing calculator (src/test/resources/practice-site). Any failed or
+    # undefined step fails the job.
     name: feature (${{ matrix.browser }}, ${{ matrix.os }})
     if: github.event_name != 'schedule'
     runs-on: ${{ matrix.os }}
@@ -53,20 +53,23 @@ jobs:
         run: ./mvnw -B -ntp verify -Dbrowser=${{ matrix.browser }} -Dheadless=true
       - name: Fail if any step did not pass
         run: |
-          grep -q '"status": *"passed"' report/WebReport.json || { echo "No passed steps in report/WebReport.json"; exit 1; }
-          if grep -Eq '"status": *"(failed|undefined|pending|skipped|ambiguous)"' report/WebReport.json; then
-            echo "report/WebReport.json has a step that did not pass" && exit 1
+          report=target/cucumber-reports/cucumber.json
+          grep -q '"status": *"passed"' "$report" || { echo "No passed steps in $report"; exit 1; }
+          if grep -Eq '"status": *"(failed|undefined|pending|skipped|ambiguous)"' "$report"; then
+            echo "$report has a step that did not pass" && exit 1
           fi
           echo "All steps passed"
+      - name: Run the scenarios in parallel (two browsers at a time)
+        # Shows that scenarios share no state. One matrix leg is enough for that.
+        if: matrix.os == 'ubuntu-latest' && matrix.browser == 'chrome'
+        run: ./mvnw -B -ntp test -Pparallel -Dbrowser=chrome -Dheadless=true
       - name: Upload Cucumber reports
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: cucumber-report-${{ matrix.browser }}-${{ matrix.os }}
           path: |
-            report/WebReport.html
-            report/WebReport.json
-            report/WebReport.xml
+            target/cucumber-reports
             target/surefire-reports
           if-no-files-found: ignore
 
@@ -93,8 +96,5 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: cucumber-report-live
-          path: |
-            report/WebReport.html
-            report/WebReport.json
-            report/WebReport.xml
+          path: target/cucumber-reports
           if-no-files-found: ignore
