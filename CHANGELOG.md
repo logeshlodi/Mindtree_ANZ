@@ -2,6 +2,7 @@
 
 ## 2.0.0 (December 24, 2026, unreleased)
 
+- Live fix (December 26): the page object waits until the estimate has finished counting up (or the message is shown) before going on, so "Start over clears the estimate" passes on the live page; the practice copy now counts up and marks `aria-live` the same way; the live address is the new `/borrowing-power-calculator/` page.
 - Phase 3 (#7): README rewrite, learning roadmap, interview prep, enterprise notes, setup and troubleshooting, migration notes, validation report; MIT licence, contributing guide, security policy, issue and pull request templates, CODEOWNERS.
 - Phase 2 (#6): tests in `src/test/java` on the JUnit Platform; page object, driver factory, dependency injection, configuration, screenshots on failure; three independent scenarios with a data table and an outline; unit tests; Maven Enforcer; parallel profile and CI run.
 - Phase 1 (#5): removed committed drivers, the 2022 report folder and Java 1.8 Eclipse files; `.gitattributes`, `.java-version`, Maven naming ids.
