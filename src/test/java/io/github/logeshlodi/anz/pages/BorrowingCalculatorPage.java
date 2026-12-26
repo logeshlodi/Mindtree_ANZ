@@ -37,7 +37,11 @@ public class BorrowingCalculatorPage {
 	private static final By WORK_OUT_BUTTON = By.id("btnBorrowCalculater");
 	private static final By ESTIMATE = By.id("borrowResultTextAmount");
 	private static final By START_OVER = By.xpath("(//button[contains(.,'Start over')])[1]");
-	private static final By MESSAGE = By.xpath("//div[contains(@aria-live,'assertive')]");
+	// The live page counts the estimate up from $0 for about a second, then marks the result
+	// aria-live="assertive"; for too few details it marks the error text the same way instead.
+	// Those two attributes say the page has finished, so the waits below look for them.
+	private static final By ESTIMATE_DONE = By.cssSelector(".borrow__result__text[aria-live='assertive']");
+	private static final By MESSAGE = By.cssSelector(".borrow__error__text[aria-live='assertive']");
 
 	private final WebDriver driver;
 	private final WebDriverWait wait;
@@ -83,10 +87,18 @@ public class BorrowingCalculatorPage {
 		return this;
 	}
 
-	/** Clicks the button and waits for the estimate or the message, instead of a fixed sleep. */
+	/**
+	 * Clicks the button and waits until the page has finished: the estimate has stopped counting
+	 * up, or the message is shown. No fixed sleep.
+	 *
+	 * <p>Changed December 2026: this used to wait only for a non-empty estimate. The live page
+	 * shows "$0" before and during the count-up, so the wait ended at once, and Start over was
+	 * clicked mid-animation; the animation then wrote the estimate back ("$29,979" in the failed
+	 * live run). Waiting for the finished state fixes that.
+	 */
 	public BorrowingCalculatorPage workOutHowMuchICouldBorrow() {
 		driver.findElement(WORK_OUT_BUTTON).click();
-		wait.until(d -> !textOf(d.findElement(ESTIMATE)).isEmpty() || !textOf(d.findElement(MESSAGE)).isEmpty());
+		wait.until(d -> !d.findElements(ESTIMATE_DONE).isEmpty() || !d.findElements(MESSAGE).isEmpty());
 		return this;
 	}
 
