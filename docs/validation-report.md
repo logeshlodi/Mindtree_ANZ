@@ -31,7 +31,7 @@ The scores are a reviewer's judgement against the goals of the modernization bri
 
 Not validated, and why:
 
-- **The live ANZ page:** this sandbox cannot reach anz.com.au, and pull request CI deliberately does not use it. The weekly and on-demand "live" job runs the same scenarios there; its first run after merge is the check. The locators are the same as in the December 23 laptop version, whose run on the live page stopped at the cookie banner before that step was fixed.
+- **The live ANZ page:** this sandbox cannot reach anz.com.au, and pull request CI deliberately does not use it. The weekly and on-demand "live" job runs the same scenarios there. Its December 25 run failed "Start over clears the estimate" (the page counts the estimate up from $0, and the old wait ended before the count-up did); after the fix in `fix/live-sites`, the dispatched run 51961405575 passed all 4 scenarios on the live page (12 tests, 0 failures, 0 skipped).
 - **Edge:** supported in `BrowserType` and `DriverFactory`, but no CI leg has Edge.
 - **Selenium Grid:** the `RemoteWebDriver` path compiles and is documented; no Grid job runs in CI, because the practice copy is a `file:` URL a remote browser cannot open (see Future improvements).
 - **macOS:** not in the CI matrix; nothing in the code is OS-specific.
@@ -41,7 +41,7 @@ Not validated, and why:
 
 | Site | Used by | Status | Action |
 | --- | --- | --- | --- |
-| www.anz.com.au borrowing calculator | `-Danz.live=true`, weekly CI job | Not reachable from this sandbox; no passing live run has been seen since the cookie banner fix | Kept as the optional live check; the default and pull request runs use the practice copy |
+| www.anz.com.au borrowing calculator (now at `/borrowing-power-calculator/`; the old `/much-borrow/` address redirects) | `-Danz.live=true`, weekly CI job | Works from GitHub Actions: all 4 scenarios passed on December 26, 2026 (run 51961405575) | Kept as the optional live check; the default and pull request runs use the practice copy, which now copies the live count-up and `aria-live` markers |
 | user-images.githubusercontent.com | README screenshots | Served by GitHub | Kept |
 
 ## File-by-file review
