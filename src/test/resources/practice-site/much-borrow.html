@@ -69,11 +69,24 @@
   <button type="button" id="btnBorrowCalculater">Work out how much I could borrow</button>
 </form>
 
-<div id="result">
-  We estimate you could borrow: <span id="borrowResultTextAmount">$0</span>
-  <button type="button" id="startOver">Start over</button>
+<!--
+  December 2026: the result and the message now copy the live page's markup and timing. The live
+  page keeps "$0" on screen, counts the estimate up for about a second, and only then marks
+  .borrow__result__text aria-live="assertive"; Start over does not stop a count-up that is still
+  running. Too few details show .borrow__error__text, also marked aria-live="assertive". The old
+  copy blanked the estimate instead, so a wait that the live page broke still passed here.
+-->
+<div class="borrow__result" id="result">
+  <span class="borrow__result__text" aria-atomic="true">We estimate you could borrow:
+    <span id="borrowResultTextAmount" class="borrow__result__text__amount">$0</span></span>
+  <div class="result__restart">
+    <button type="button" class="start-over" aria-label="Start over">Start over</button>
+  </div>
 </div>
-<div id="message" aria-live="assertive"></div>
+<div class="borrow__error" style="display:none">
+  <div class="borrow__error__text" aria-atomic="true"></div>
+  <button type="button" class="start-over" aria-label="Start over">Start over</button>
+</div>
 
 <script>
   // Like the live page, the money fields keep only the digits that are typed.
@@ -94,11 +107,28 @@
     setTimeout(fn, 300);
   }
 
+  var resultText = document.querySelector('.borrow__result__text');
+  var resultBox = document.getElementById('result');
+  var amountText = document.getElementById('borrowResultTextAmount');
+  var errorBox = document.querySelector('.borrow__error');
+  var errorText = document.querySelector('.borrow__error__text');
+
+  function money(n) { return '$' + Math.round(n).toLocaleString('en-AU'); }
+
+  // Counts up from $0 over about a second, like the live page, then marks the result as finished.
+  function countUp(estimate) {
+    var start = Date.now();
+    var timer = setInterval(function () {
+      var share = Math.min(1, (Date.now() - start) / 1000);
+      amountText.textContent = money(estimate * share);
+      if (share === 1) {
+        clearInterval(timer);
+        resultText.setAttribute('aria-live', 'assertive');
+      }
+    }, 50);
+  }
+
   document.getElementById('btnBorrowCalculater').addEventListener('click', function () {
-    var result = document.getElementById('borrowResultTextAmount');
-    var message = document.getElementById('message');
-    result.textContent = '';
-    message.textContent = '';
     showLater(function () {
       var yearlyIncome = amount('income') + amount('otherIncome');
       var monthlySurplus = yearlyIncome / 12 * 0.7
@@ -106,20 +136,26 @@
           - amount('otherLoanRepayments') - amount('otherCommitments')
           - amount('creditCardLimits') * 0.03;
       if (amount('income') === 0 || monthlySurplus <= 0) {
-        result.textContent = '$0';
-        message.textContent = "Based on the details you've entered, we're unable to give you an estimate "
+        resultBox.style.display = 'none';
+        errorBox.style.display = '';
+        errorText.textContent = "Based on the details you've entered, we're unable to give you an estimate "
             + 'of how much you can borrow. Please check your income and expenses.';
+        errorText.setAttribute('aria-live', 'assertive');
         return;
       }
-      var estimate = Math.floor(monthlySurplus * 12 * 5 / 1000) * 1000;
-      result.textContent = '$' + estimate.toLocaleString('en-AU');
+      countUp(Math.floor(monthlySurplus * 12 * 5 / 1000) * 1000);
     });
   });
 
-  document.getElementById('startOver').addEventListener('click', function () {
-    document.getElementById('calculator').reset();
-    document.getElementById('borrowResultTextAmount').textContent = '$0';
-    document.getElementById('message').textContent = '';
+  document.querySelectorAll('.start-over').forEach(function (button) {
+    button.addEventListener('click', function () {
+      document.getElementById('calculator').reset();
+      errorBox.style.display = 'none';
+      resultBox.style.display = '';
+      resultText.removeAttribute('aria-live');
+      errorText.removeAttribute('aria-live');
+      amountText.textContent = '$0';
+    });
   });
 </script>
 </body>

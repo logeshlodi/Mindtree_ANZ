@@ -25,8 +25,11 @@ import io.github.logeshlodi.anz.driver.BrowserType;
 public record TestConfig(BrowserType browser, boolean headless, String startUrl, Duration timeout,
 		Optional<URL> remoteUrl) {
 
-	/** The live calculator page. It can change or block automated browsers, so CI does not depend on it. */
-	public static final String LIVE_URL = "https://www.anz.com.au/personal/home-loans/calculators-tools/much-borrow/";
+	/**
+	 * The live calculator page. It can change or block automated browsers, so CI does not depend on it.
+	 * December 2026: the old address (.../calculators-tools/much-borrow/) now redirects here.
+	 */
+	public static final String LIVE_URL = "https://www.anz.com.au/personal/home-loans/calculators-tools/borrowing-power-calculator/";
 
 	/** The bundled practice copy (src/test/resources/practice-site), used by default and in CI. */
 	static final String PRACTICE_PAGE = "/practice-site/much-borrow.html";
