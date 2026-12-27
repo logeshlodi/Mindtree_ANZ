@@ -18,7 +18,7 @@ concurrency:
 
 jobs:
   verify:
-    # Runs the unit tests and src/test/resources/features through RunCucumberTest against the
+    # Runs the unit tests and src/test/resources/features through CucumberRunner against the
     # practice copy of the borrowing calculator (src/test/resources/practice-site). Any failed or
     # undefined step fails the job.
     name: feature (${{ matrix.browser }}, ${{ matrix.os }})

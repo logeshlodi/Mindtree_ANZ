@@ -1,4 +1,4 @@
-package io.github.logeshlodi.anz.hooks;
+package io.github.logeshlodi.anzcalculator.hooks;
 
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
@@ -6,7 +6,7 @@ import org.openqa.selenium.WebDriverException;
 
 import io.cucumber.java.After;
 import io.cucumber.java.Scenario;
-import io.github.logeshlodi.anz.driver.BrowserSession;
+import io.github.logeshlodi.anzcalculator.driver.BrowserSession;
 
 /**
  * Runs after every scenario, passed or failed: attaches a screenshot to the report when the
@@ -30,8 +30,8 @@ public class BrowserHooks {
 			if (scenario.isFailed() && session.driver() instanceof TakesScreenshot camera) {
 				scenario.attach(camera.getScreenshotAs(OutputType.BYTES), "image/png", "page when the scenario failed");
 			}
-		} catch (WebDriverException e) {
-			scenario.log("Could not take a screenshot: " + e.getMessage());
+		} catch (WebDriverException exception) {
+			scenario.log("Could not take a screenshot: " + exception.getMessage());
 		} finally {
 			session.quit();
 		}

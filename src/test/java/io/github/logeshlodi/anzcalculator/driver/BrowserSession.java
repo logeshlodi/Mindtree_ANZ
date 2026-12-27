@@ -1,8 +1,8 @@
-package io.github.logeshlodi.anz.driver;
+package io.github.logeshlodi.anzcalculator.driver;
 
 import org.openqa.selenium.WebDriver;
 
-import io.github.logeshlodi.anz.config.TestConfig;
+import io.github.logeshlodi.anzcalculator.config.TestConfig;
 
 /**
  * One browser per scenario, shared by every step class of that scenario.
@@ -11,7 +11,7 @@ import io.github.logeshlodi.anz.config.TestConfig;
  * the constructors of the step and hook classes (dependency injection). That replaces the old
  * {@code WebDriver driver} field in the step class and keeps scenarios isolated, which is what
  * makes parallel runs safe. The browser starts on first use and is closed by
- * {@link io.github.logeshlodi.anz.hooks.BrowserHooks}.
+ * {@link io.github.logeshlodi.anzcalculator.hooks.BrowserHooks}.
  */
 public class BrowserSession {
 

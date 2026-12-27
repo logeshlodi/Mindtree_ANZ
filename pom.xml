@@ -6,12 +6,13 @@
     <modelVersion>4.0.0</modelVersion>
 
     <!-- Reverse-domain group id (the GitHub Pages domain of the owner), lower-case artifact id:
-         the Maven naming convention. The old ids were "Mindtree" and "Mindtree.ANZ". -->
+         the Maven naming convention. The artifact id is the project's name in the shared naming
+         convention of the learning repositories. -->
     <groupId>io.github.logeshlodi</groupId>
-    <artifactId>mindtree-anz</artifactId>
+    <artifactId>project-cucumber-anz-calculator</artifactId>
     <version>2.0.0-SNAPSHOT</version>
 
-    <name>Mindtree_ANZ: borrowing calculator BDD tests</name>
+    <name>ANZ borrowing calculator: Cucumber BDD tests</name>
     <description>Cucumber and Selenium tests for a home loan borrowing calculator (an interview take-home, kept as a learning project).</description>
 
     <properties>
@@ -87,7 +88,7 @@
             <scope>test</scope>
         </dependency>
 
-        <!-- @Suite for RunCucumberTest; JUnit Jupiter for assertions and the plain unit tests. -->
+        <!-- @Suite for CucumberRunner; JUnit Jupiter for assertions and the plain unit tests. -->
         <dependency>
             <groupId>org.junit.platform</groupId>
             <artifactId>junit-platform-suite</artifactId>
@@ -148,13 +149,14 @@
                 </configuration>
             </plugin>
             <plugin>
-                <!-- `./mvnw test` runs RunCucumberTest (every feature, in a browser) and the plain
+                <!-- `./mvnw test` runs runner/CucumberRunner (every feature, in a browser) and the plain
                      unit tests that need no browser. Any failed or undefined step fails the build. -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>${maven.surefire.plugin.version}</version>
                 <configuration>
                     <includes>
+                        <include>**/*Runner.java</include>
                         <include>**/*Test.java</include>
                     </includes>
                     <systemPropertyVariables>

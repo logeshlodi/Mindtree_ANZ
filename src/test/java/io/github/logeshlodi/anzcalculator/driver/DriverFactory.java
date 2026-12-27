@@ -1,4 +1,4 @@
-package io.github.logeshlodi.anz.driver;
+package io.github.logeshlodi.anzcalculator.driver;
 
 import org.openqa.selenium.Capabilities;
 import org.openqa.selenium.WebDriver;
@@ -10,7 +10,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.remote.RemoteWebDriver;
 
-import io.github.logeshlodi.anz.config.TestConfig;
+import io.github.logeshlodi.anzcalculator.config.TestConfig;
 
 /**
  * Factory pattern: the only place that knows how to build a browser. Steps ask for "a driver"

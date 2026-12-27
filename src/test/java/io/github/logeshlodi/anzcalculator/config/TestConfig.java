@@ -1,4 +1,4 @@
-package io.github.logeshlodi.anz.config;
+package io.github.logeshlodi.anzcalculator.config;
 
 import java.net.URI;
 import java.net.URISyntaxException;
@@ -6,7 +6,7 @@ import java.net.URL;
 import java.time.Duration;
 import java.util.Optional;
 
-import io.github.logeshlodi.anz.driver.BrowserType;
+import io.github.logeshlodi.anzcalculator.driver.BrowserType;
 
 /**
  * Reads the run settings in one place, so step definitions and page objects never call
@@ -67,8 +67,8 @@ public record TestConfig(BrowserType browser, boolean headless, String startUrl,
 		}
 		try {
 			return Optional.of(new URI(value.trim()).toURL());
-		} catch (URISyntaxException | IllegalArgumentException | java.net.MalformedURLException e) {
-			throw new IllegalArgumentException("selenium.remote.url is not a valid URL: " + value, e);
+		} catch (URISyntaxException | IllegalArgumentException | java.net.MalformedURLException exception) {
+			throw new IllegalArgumentException("selenium.remote.url is not a valid URL: " + value, exception);
 		}
 	}
 
@@ -78,9 +78,9 @@ public record TestConfig(BrowserType browser, boolean headless, String startUrl,
 		if (property != null && !property.isBlank()) {
 			return property.trim();
 		}
-		String env = System.getenv(key.replace('.', '_').toUpperCase());
-		if (env != null && !env.isBlank()) {
-			return env.trim();
+		String environmentValue = System.getenv(key.replace('.', '_').toUpperCase());
+		if (environmentValue != null && !environmentValue.isBlank()) {
+			return environmentValue.trim();
 		}
 		return defaultValue;
 	}

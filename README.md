@@ -1,4 +1,4 @@
-# Mindtree_ANZ: borrowing calculator BDD tests
+# ANZ borrowing calculator: Cucumber BDD tests
 
 [![CI](https://github.com/logeshlodi/Mindtree_ANZ/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/Mindtree_ANZ/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
@@ -74,8 +74,8 @@ src/test/resources/
   features/borrowing-calculator.feature   the scenarios
   practice-site/much-borrow.html          practice copy of the calculator
   cucumber.properties                     glue and report plugins
-src/test/java/io/github/logeshlodi/anz/
-  RunCucumberTest.java                    JUnit Platform suite that runs the features
+src/test/java/io/github/logeshlodi/anzcalculator/
+  runner/CucumberRunner.java              JUnit Platform suite that runs the features
   steps/      step definitions
   pages/      BorrowingCalculatorPage, ApplicantDetails (record)
   driver/     DriverFactory, BrowserType, BrowserSession
@@ -107,7 +107,7 @@ docs/         learning roadmap, interview prep, enterprise notes, setup, migrati
 
 On Windows use `mvnw.cmd`. In PowerShell, quote each `-D` argument: `.\mvnw.cmd test "-Dbrowser=chrome"`.
 
-From the IDE: run `RunCucumberTest` as a JUnit test, or run the feature file with the Cucumber plugin (IntelliJ "Cucumber for Java", Eclipse "Cucumber Eclipse", VS Code "Cucumber (Gherkin) Full Support").
+From the IDE: run `CucumberRunner` as a JUnit test, or run the feature file with the Cucumber plugin (IntelliJ "Cucumber for Java", Eclipse "Cucumber Eclipse", VS Code "Cucumber (Gherkin) Full Support").
 
 ## Configuration
 

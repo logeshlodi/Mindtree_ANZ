@@ -1,4 +1,4 @@
-package io.github.logeshlodi.anz.unit;
+package io.github.logeshlodi.anzcalculator.unit;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -9,7 +9,7 @@ import java.util.Map;
 
 import org.junit.jupiter.api.Test;
 
-import io.github.logeshlodi.anz.pages.ApplicantDetails;
+import io.github.logeshlodi.anzcalculator.pages.ApplicantDetails;
 
 /**
  * Plain JUnit tests for the table conversion, with no browser. Logic that can be tested without

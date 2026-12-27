@@ -1,4 +1,4 @@
-package io.github.logeshlodi.anz.pages;
+package io.github.logeshlodi.anzcalculator.pages;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
@@ -49,8 +49,8 @@ public record ApplicantDetails(String applicationType, String dependants, String
 		String value = values.get(label).replace(",", "").replace("$", "");
 		try {
 			return Integer.parseInt(value);
-		} catch (NumberFormatException e) {
-			throw new IllegalArgumentException("'" + label + "' must be a whole dollar amount, not '" + values.get(label) + "'", e);
+		} catch (NumberFormatException exception) {
+			throw new IllegalArgumentException("'" + label + "' must be a whole dollar amount, not '" + values.get(label) + "'", exception);
 		}
 	}
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Naming convention (shared by every learning repository): package `io.github.logeshlodi.anz` is now `io.github.logeshlodi.anzcalculator`; `RunCucumberTest` is `runner/CucumberRunner`; step methods are camelCase; clearer local names (`exception`, `closeButtons`, `environmentValue`); Maven artifact `io.github.logeshlodi:project-cucumber-anz-calculator`; the README title and Maven name describe the calculator topic. Step text, behaviour and the scenarios CI runs are unchanged. See the [migration notes](docs/migration-notes.md#naming-convention-december-2026).
+
 ## 2.0.0 (December 24, 2026, unreleased)
 
 - Live fix (December 26): the page object waits until the estimate has finished counting up (or the message is shown) before going on, so "Start over clears the estimate" passes on the live page; the practice copy now counts up and marks `aria-live` the same way; the live address is the new `/borrowing-power-calculator/` page.

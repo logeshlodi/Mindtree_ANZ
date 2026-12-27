@@ -1,6 +1,6 @@
 # Interview prep: BDD, Gherkin and Cucumber
 
-Covers `features/borrowing-calculator.feature`, `steps/`, `RunCucumberTest.java` and `cucumber.properties`.
+Covers `features/borrowing-calculator.feature`, `steps/`, `runner/CucumberRunner.java` and `cucumber.properties`.
 
 ## Beginner
 
