@@ -1,6 +1,6 @@
 # ANZ borrowing calculator: Cucumber BDD tests
 
-[![CI](https://github.com/logeshlodi/Mindtree_ANZ/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/Mindtree_ANZ/actions/workflows/ci.yml)
+[![CI](https://github.com/logeshlodi/project-cucumber-anz-calculator/actions/workflows/ci.yml/badge.svg)](https://github.com/logeshlodi/project-cucumber-anz-calculator/actions/workflows/ci.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Selenium 4.55](https://img.shields.io/badge/Selenium-4.55-green)
 ![Cucumber 8.1](https://img.shields.io/badge/Cucumber-8.1-brightgreen)
