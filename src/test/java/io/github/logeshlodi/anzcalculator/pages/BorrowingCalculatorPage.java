@@ -1,4 +1,4 @@
-package io.github.logeshlodi.anz.pages;
+package io.github.logeshlodi.anzcalculator.pages;
 
 import java.time.Duration;
 import java.util.List;
@@ -60,9 +60,9 @@ public class BorrowingCalculatorPage {
 
 	/** The live page shows a cookie banner only on some visits, so a missing banner is fine. */
 	public BorrowingCalculatorPage closeCookieBannerIfShown() {
-		List<WebElement> close = driver.findElements(COOKIE_BANNER_CLOSE);
-		if (!close.isEmpty() && close.get(0).isDisplayed()) {
-			close.get(0).click();
+		List<WebElement> closeButtons = driver.findElements(COOKIE_BANNER_CLOSE);
+		if (!closeButtons.isEmpty() && closeButtons.get(0).isDisplayed()) {
+			closeButtons.get(0).click();
 		}
 		return this;
 	}
@@ -98,7 +98,7 @@ public class BorrowingCalculatorPage {
 	 */
 	public BorrowingCalculatorPage workOutHowMuchICouldBorrow() {
 		driver.findElement(WORK_OUT_BUTTON).click();
-		wait.until(d -> !d.findElements(ESTIMATE_DONE).isEmpty() || !d.findElements(MESSAGE).isEmpty());
+		wait.until(browser -> !browser.findElements(ESTIMATE_DONE).isEmpty() || !browser.findElements(MESSAGE).isEmpty());
 		return this;
 	}
 

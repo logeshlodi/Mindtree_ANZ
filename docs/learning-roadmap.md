@@ -9,7 +9,7 @@ If you break something on purpose, read Cucumber's output before you read the co
 | Step | Topic | Read | Exercise |
 | --- | --- | --- | --- |
 | 1 | Install and run | `README.md`, `.java-version`, `pom.xml` | Run the tests with a window (`./mvnw test`) and watch the browser. Then open `target/cucumber-reports/cucumber.html`. |
-| 2 | Project setup | `RunCucumberTest.java`, `cucumber.properties` | Change the `pretty` plugin to `summary` and compare the console. Change it back. |
+| 2 | Project setup | `runner/CucumberRunner.java`, `cucumber.properties` | Change the `pretty` plugin to `summary` and compare the console. Change it back. |
 | 3 | Gherkin basics | `features/borrowing-calculator.feature` | Find the `Feature`, `Background`, `Scenario`, `Scenario Outline` and tags. Say what each scenario checks in one sentence. |
 | 4 | Step definitions | `steps/BorrowingCalculatorSteps.java` | Match every step in the feature to its method. Run `-Dcucumber.execution.dry-run=true`, add a step with a typo and read the "undefined step" message. |
 | 5 | Data tables | the first scenario, `pages/ApplicantDetails.java` | Change "Annual income" to 20000. Predict whether the practice page still gives an estimate, then run it. |

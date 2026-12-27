@@ -37,8 +37,20 @@ Then Validate the borrowing estimate outcome message
 
 ## Breaking changes for anyone using the old layout
 
-- Run `RunCucumberTest` (in `src/test/java/io/github/logeshlodi/anz`) instead of `runner/RunnerClass`.
+- Run `CucumberRunner` (in `src/test/java/io/github/logeshlodi/anzcalculator/runner`) instead of `runner/RunnerClass`.
 - Reports are in `target/cucumber-reports/cucumber.*` instead of `report/WebReport.*`.
 - The feature is `src/test/resources/features/borrowing-calculator.feature`; the step wording changed to business language, so old step text no longer matches.
-- Maven coordinates are `io.github.logeshlodi:mindtree-anz`.
+- Maven coordinates are `io.github.logeshlodi:project-cucumber-anz-calculator` (renamed in the naming convention change below).
 - The settings `-Dbrowser`, `-Dheadless`, `-Danz.live` and `-Danz.url` work as before.
+
+## Naming convention (December 2026)
+
+Names now follow the naming convention shared by every learning repository. Behaviour, step text, locators and the scenarios CI runs are unchanged.
+
+| Before | Now |
+| --- | --- |
+| Package `io.github.logeshlodi.anz` | `io.github.logeshlodi.anzcalculator` (same sub-packages: `config`, `driver`, `hooks`, `pages`, `steps`, `unit`) |
+| `RunCucumberTest` in the base package | `runner/CucumberRunner`; Surefire includes `**/*Runner.java` and `**/*Test.java` |
+| Step methods in snake_case (`i_open_the_borrowing_calculator`) | camelCase (`openBorrowingCalculator`); the Gherkin step text is the same |
+| Short names `e`, `d`, `close`, `env` | `exception`, `browser`, `closeButtons`, `environmentValue` |
+| Maven artifact and README title named after the 2022 take-home | `project-cucumber-anz-calculator`; the README title and Maven name describe the calculator topic |

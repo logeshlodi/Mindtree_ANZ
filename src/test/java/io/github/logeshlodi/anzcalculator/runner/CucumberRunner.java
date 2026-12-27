@@ -1,4 +1,4 @@
-package io.github.logeshlodi.anz;
+package io.github.logeshlodi.anzcalculator.runner;
 
 import org.junit.platform.suite.api.ConfigurationParametersResource;
 import org.junit.platform.suite.api.IncludeEngines;
@@ -20,5 +20,5 @@ import org.junit.platform.suite.api.Suite;
 @IncludeEngines("cucumber")
 @SelectPackages("features")
 @ConfigurationParametersResource("cucumber.properties")
-public class RunCucumberTest {
+public class CucumberRunner {
 }

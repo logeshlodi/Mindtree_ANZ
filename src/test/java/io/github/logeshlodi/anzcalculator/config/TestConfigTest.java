@@ -1,4 +1,4 @@
-package io.github.logeshlodi.anz.config;
+package io.github.logeshlodi.anzcalculator.config;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -6,7 +6,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 
-import io.github.logeshlodi.anz.driver.BrowserType;
+import io.github.logeshlodi.anzcalculator.driver.BrowserType;
 
 /** Checks which page and browser a run uses, without starting a browser. */
 class TestConfigTest {

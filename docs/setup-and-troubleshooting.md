@@ -8,15 +8,15 @@
 
 ### IntelliJ IDEA
 
-Open the folder; IntelliJ imports `pom.xml`. Install the "Cucumber for Java" and "Gherkin" plugins. Set the project SDK to 25. Run `RunCucumberTest`, or right-click a scenario in the feature file.
+Open the folder; IntelliJ imports `pom.xml`. Install the "Cucumber for Java" and "Gherkin" plugins. Set the project SDK to 25. Run `CucumberRunner`, or right-click a scenario in the feature file.
 
 ### Eclipse
 
-File > Import > Maven > Existing Maven Projects, then choose the folder. Install "Cucumber Eclipse" from the Marketplace for feature file support. Make sure a Java 25 JRE is set under Window > Preferences > Java > Installed JREs. Run `RunCucumberTest` as a JUnit test.
+File > Import > Maven > Existing Maven Projects, then choose the folder. Install "Cucumber Eclipse" from the Marketplace for feature file support. Make sure a Java 25 JRE is set under Window > Preferences > Java > Installed JREs. Run `CucumberRunner` as a JUnit test.
 
 ### VS Code
 
-Install the extensions that `.vscode/extensions.json` recommends (Extension Pack for Java, Cucumber autocomplete). Use the Testing view to run `RunCucumberTest`.
+Install the extensions that `.vscode/extensions.json` recommends (Extension Pack for Java, Cucumber autocomplete). Use the Testing view to run `CucumberRunner`.
 
 ## Troubleshooting
 

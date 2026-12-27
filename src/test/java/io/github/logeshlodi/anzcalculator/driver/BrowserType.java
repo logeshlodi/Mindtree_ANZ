@@ -1,4 +1,4 @@
-package io.github.logeshlodi.anz.driver;
+package io.github.logeshlodi.anzcalculator.driver;
 
 import java.util.Locale;
 
@@ -9,8 +9,8 @@ public enum BrowserType {
 	public static BrowserType from(String name) {
 		try {
 			return valueOf(name.trim().toUpperCase(Locale.ROOT));
-		} catch (IllegalArgumentException e) {
-			throw new IllegalArgumentException("Unknown browser '" + name + "' (use firefox, chrome or edge)", e);
+		} catch (IllegalArgumentException exception) {
+			throw new IllegalArgumentException("Unknown browser '" + name + "' (use firefox, chrome or edge)", exception);
 		}
 	}
 }

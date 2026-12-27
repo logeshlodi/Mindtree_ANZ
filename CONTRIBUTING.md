@@ -5,7 +5,7 @@ This is a learning repository, so every change should make a concept easier to l
 ## Add or change a scenario
 
 1. Write it in business language in `src/test/resources/features/borrowing-calculator.feature`: what the person does and sees, with no locators, URLs or waits.
-2. Put the glue in `src/test/java/io/github/logeshlodi/anz/steps/`. Keep step definitions thin: they call the page object and assert.
+2. Put the glue in `src/test/java/io/github/logeshlodi/anzcalculator/steps/`. Keep step definitions thin: they call the page object and assert.
 3. Put every locator and wait in `pages/BorrowingCalculatorPage.java`. If the live page and the practice copy differ, change the practice copy (`src/test/resources/practice-site/much-borrow.html`) to match the live page's labels, ids and field order.
 4. Every `Then` step must assert something. A scenario that can never fail teaches nothing.
 5. Scenarios must not depend on each other, so they can run in parallel.
