@@ -148,6 +148,7 @@ Dependabot (`.github/dependabot.yml`) opens grouped update pull requests every w
 
 - [Learning roadmap](docs/learning-roadmap.md): the order to read and change things in, with exercises.
 - [Interview prep](docs/interview-prep/README.md): beginner, intermediate and advanced questions for each topic.
+- [How to explain this repo in an interview](docs/interview-prep/00-how-to-explain-this-repo.md): a two-minute walkthrough of the framework's layers, design choices, one problem solved and follow-up questions.
 - [Enterprise notes](docs/enterprise-notes.md): why each pattern is used, when not to, and the trade-offs.
 - [Setup and troubleshooting](docs/setup-and-troubleshooting.md): IDE setup and common errors.
 - [Migration notes](docs/migration-notes.md): what changed from the 2022 version and why.
