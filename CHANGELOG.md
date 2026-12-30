@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Interview notes (December 29, 2026)
+
+- `docs/interview-prep/00-how-to-explain-this-repo.md`: a starting guide with a two-minute answer that walks through the config, driver, page object, step, hook, reporting and CI layers, design choices, one problem solved, follow-up questions and improvements. Linked first from `docs/interview-prep/README.md` and from the README.
+
 - Naming convention (shared by every learning repository): package `io.github.logeshlodi.anz` is now `io.github.logeshlodi.anzcalculator`; `RunCucumberTest` is `runner/CucumberRunner`; step methods are camelCase; clearer local names (`exception`, `closeButtons`, `environmentValue`); Maven artifact `io.github.logeshlodi:project-cucumber-anz-calculator`; the README title and Maven name describe the calculator topic. Step text, behaviour and the scenarios CI runs are unchanged. See the [migration notes](docs/migration-notes.md#naming-convention-december-2026).
 
 ## 2.0.0 (December 24, 2026, unreleased)
